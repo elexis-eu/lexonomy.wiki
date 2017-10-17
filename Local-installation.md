@@ -33,4 +33,3 @@ Once you have updated `siteconfig.json`, you need to run an initialization scrip
     node init.js
 
 The script will tell you that it has created user accounts for the administrators and what their passwords are. You can use this information to log into your local installation of Lexonomy (and perhaps change the password then).
-
