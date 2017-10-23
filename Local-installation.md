@@ -6,7 +6,7 @@ Lexonomy is written in [Node.js](https://nodejs.org/en/), which means it runs on
 
     node lexonomy.js
 
-This starts an instance if Lexonomy at the address `http://localhost/`. You should be able to navigate to this address with your web browser and see Lexonomy's home page. You will not be able to log in or do anything  yet, we will get that later.
+This starts an instance if Lexonomy at the address `http://localhost/`. You should be able to navigate to this address with your web browser and see Lexonomy's home page. You will not be able to log in or do anything  yet, we will get to that later.
 
 **Note 1:** When launched this way, Lexonomy runs on port 80. To allow this, on some Linuxes you should type `sudo node lexonomy.js` instead of `node lexonomy.js`.
 
@@ -26,7 +26,7 @@ This is an array of one or more e-mail addresses. People listed here are adminis
 
     "trackingCode": "..."
 
-This is an HTML snippet which Lexonomy will insert into its every public-facing web page. You can replace this with your own tracking code from Google Analytics, StatCounter and so on.
+This is an HTML snippet which Lexonomy inserts into every public-facing web page. You can replace this with your own tracking code from Google Analytics, StatCounter and so on.
 
 Once you have updated `siteconfig.json`, you need to run an initialization script to create user accounts for the administrators listed under `admins`. To do this, go to your terminal and run this:
 
