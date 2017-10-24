@@ -16,9 +16,10 @@ This starts an instance if Lexonomy at the address `http://localhost/`. You shou
 
 Open the file `siteconfig.json`. This contains some configuration options for your Lexonomy installation. Let's look at those you will probably want to change at this stage.
 
-    "baseUrl": "http://localhost/"
+    "baseUrl": "http://localhost",
+    "rootPath": "/"
 
-This is the URL of your installation. Make sure the final slash is included!
+These two things, when concatenated, are the URL of your Lexonomy installation. Make sure that `baseUrl` does *not* end in a forward slash, and make sure that `rootPath` begins with a forward slash!
 
     "admins": ["valselob@gmail.com"]
 
