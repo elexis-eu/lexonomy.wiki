@@ -16,10 +16,23 @@ This starts an instance if Lexonomy at the address `http://localhost/`. You shou
 
 Open the file `siteconfig.json`. This contains some configuration options for your Lexonomy installation. Let's look at those you will probably want to change at this stage.
 
-    "baseUrl": "http://localhost",
+    "baseUrl": "http://localhost/"
+
+This is the URL at which your application is visible to web browsers. For Lexonomy's "home" installation this is `http://www.lexonomy.eu/`. If you are testing a local installation on your own desktop computer this is `http://localhost/`. If you are setting up your own installation on a web server somewhere this should be a URL such as `http://www.example.com/`.
+
+Make sure the server path (ie. the final forward slash) is included. If your installation of Lexonomy is meant to be accessible from the Internet at a URL that contains a path, such as `http://www.example.com/mylexonomy/` then make sure to include the path `/lexonomy/` in the URL too.
+
     "rootPath": "/"
 
-These two things, when concatenated, are the URL of your Lexonomy installation. Make sure that `baseUrl` does *not* end in a forward slash, and make sure that `rootPath` begins with a forward slash!
+This is the server path at which Lexonomy listens for incoming HTTP requests. Under normal circumstances this should be the same as the path at the end of your URL, for example `/` or `/mylexonomy/`.
+
+    "port": 80
+
+This is the port number at which Lexonomy listens for incoming HTTP requests.
+
+    "verbose": false,
+
+If you set this to `true` Lexonomy will report each HTTP request to standard output (= to the command line or terminal). Useful for debugging.
 
     "admins": ["valselob@gmail.com"]
 
