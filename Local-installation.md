@@ -20,11 +20,11 @@ Open the file `siteconfig.json`. This contains some configuration options for yo
 
 This is the URL at which your application is visible to web browsers. For Lexonomy's "home" installation this is `http://www.lexonomy.eu/`. If you are testing a local installation on your own desktop computer this is `http://localhost/`. If you are setting up your own installation on a web server somewhere this should be a URL such as `http://www.example.com/`.
 
-Make sure the server path (ie. the final forward slash) is included. If your installation of Lexonomy is meant to be accessible from the Internet at a URL that contains a path, such as `http://www.example.com/mylexonomy/` then make sure to include the path `/lexonomy/` in the URL too.
+Make sure the path (ie. the final forward slash) is included. If your installation of Lexonomy is meant to be accessible from the Internet at a URL that contains a path, such as `http://www.example.com/mylexonomy/` then make sure to include the path `/lexonomy/` in the URL too.
 
     "rootPath": "/"
 
-This is the server path at which Lexonomy listens for incoming HTTP requests. Under normal circumstances this should be the same as the path at the end of your URL, for example `/` or `/mylexonomy/`.
+This is the path at which Lexonomy listens for incoming HTTP requests. Under normal circumstances this should be the same as the path at the end of your URL, for example `/` or `/mylexonomy/`. If, however, you have a proxy server which listens for HTTP requests at one URL and then forwards them to another, then the first URL should be in `baseUrl` and the second URL's path should be in `rootPath`.
 
     "port": 80
 
