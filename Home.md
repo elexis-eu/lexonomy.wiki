@@ -1,1 +1,1 @@
-Welcome to the lexonomy wiki!
+Welcome to the Lexonomy wiki!
