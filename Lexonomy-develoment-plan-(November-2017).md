@@ -19,9 +19,17 @@ Lexonomy will continue to have a special relationship with Sketch Engine, a corp
 
 ### Hosting
 
-Lexonomy's "home" installation at `www.lexonomy.eu` will continue to be free: anyone in the world can create an account and start creating and publishing dictionaries. The only restrictions are: (1) dictionaries published on `www.lexonomy.eu` must be under an open-source license and (2) there are no guarantees of server uptime or long-term availability of the website.
+Lexonomy's "home" installation at `www.lexonomy.eu` will continue to be free: anyone in the world can create an account and start creating and publishing dictionaries. The only restrictions are:
 
-The website `www.lexonomy.eu` will be hosted by Lexical Computing (the company that makes Sketch Engine). People and organizations who do not want to be subject to the restrictions (1) and (2) above will be asked to purchase a commercial dictionary hosting service from Lexical Computing. Lexical Computing will provide a dictionary hosting service (using Lexonomy) as a companion to their corpus hosting service (using Sketch Engine). The details of this, including the prices, will be worked out soon in 2018.
+1. Dictionaries published on `www.lexonomy.eu` must be under one of the following open-source licenses:
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/),
+[CC-BY](https://creativecommons.org/licenses/by/4.0/),
+[CC-BY-SA](https://creativecommons.org/licenses/by-sa/4.0/)
+or [ODbL](https://opendatacommons.org/licenses/odbl/summary/).
+
+2. The service is provided on an as-is basis. While every effort will be made to keep this free service available at all times and for ever, we offer are no guarantees of server uptime or long-term availability.
+
+The website `www.lexonomy.eu` will be hosted by Lexical Computing (the company that makes Sketch Engine). People and organizations who do not want to be subject to the restrictions above will be asked to purchase a commercial dictionary hosting service from Lexical Computing. Lexical Computing will provide a dictionary hosting service (using Lexonomy) as a companion to their corpus hosting service (using Sketch Engine). The details of this, including the prices, will be worked out soon in 2018.
 
 ### HTTPS
 
@@ -33,7 +41,7 @@ New users will no longer have to ask politely by e-mail to set up an account.
 
 ### Help and manual
 
-Lexonomy will come aith a proper manual. Various relevant sections of the manual will be accessible through a "help" button everywhere in the user interface.
+Lexonomy will come with a proper manual. Various relevant sections of the manual will be accessible through a "help" button everywhere in the user interface.
 
 ### Push and pull
 
