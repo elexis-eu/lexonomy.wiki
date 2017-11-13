@@ -2,7 +2,7 @@ Michal Boleslav Měchura, valselob@gmail.com
 December 2016  
 
 **This is an archived document which is no longer current.  
-For a more up-to-date version see [Lexonomy development plan (November 2017)](https://github.com/michmech/lexonomy/wiki/Lexonomy-develoment-plan-(November-2017)).**
+For a more up-to-date version see [Lexonomy development plan (November 2017)](https://github.com/michmech/lexonomy/wiki/Lexonomy-development-plan-(November-2017)).**
 
 # Introduction
 
