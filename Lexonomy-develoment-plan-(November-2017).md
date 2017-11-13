@@ -1,5 +1,3 @@
-**DRAFT**
-
 Michal Boleslav Měchura, valselob@gmail.com  
 November 2017
 
