@@ -31,7 +31,7 @@ The website `www.lexonomy.eu` will be hosted by Lexical Computing (the company t
 
 ### HTTPS
 
-For extra security the "home" installation `www.lexonomy.eu` will be accessible with the HTTPS protocol (as well as HTTP).
+The "home" installation `www.lexonomy.eu` will be accessible with the HTTPS protocol (with automatic redirection from HTTP).
 
 ### Automated new user registration
 
