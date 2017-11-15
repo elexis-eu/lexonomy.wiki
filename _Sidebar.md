@@ -1,7 +1,6 @@
-[Local installation](Local-installation)
+# Table of contents
+- [Lexonomy development plan (November 2017)](Lexonomy-development-plan-(November-2017))
+- [Local installation](Local-installation)
 
-[Lexonomy development plan (November 2017)](Lexonomy-development-plan-(November-2017))
-
-# Archived
-
-[Lexonomy development plan (December 2016)](Lexonomy-development-plan-(December-2016))
+# Archived pages
+- [Lexonomy development plan (December 2016)](Lexonomy-development-plan-(December-2016))
