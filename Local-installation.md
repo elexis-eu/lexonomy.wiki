@@ -6,7 +6,7 @@ Lexonomy is written in [Node.js](https://nodejs.org/en/), which means it runs on
 
     node lexonomy.js
 
-This starts an instance if Lexonomy at the address `http://localhost/`. You should be able to navigate to this address with your web browser and see Lexonomy's home page. You will not be able to log in or do anything  yet, we will get to that later.
+This starts an instance of Lexonomy at the address `http://localhost/`. You should be able to navigate to this address with your web browser and see Lexonomy's home page. You will not be able to log in or do anything  yet, we will get to that later.
 
 **Note 1:** When launched this way, Lexonomy runs on port 80. To allow this, on some Linuxes you should type `sudo node lexonomy.js` instead of `node lexonomy.js`.
 
