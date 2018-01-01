@@ -2,48 +2,122 @@ This page explains what you must do to set up a local installation of Lexonomy o
 
 # Getting started
 
-Lexonomy is written in [Node.js](https://nodejs.org/en/), which means it runs on both Linux and Windows and you don't need to compile anything. You need to download and install Node.js first. Then download all the source code from this repository, put it in a directory on your computer, and navigate to that directory in your terminal. Then start Lexonomy with this:
+Lexonomy is written in [Node.js](https://nodejs.org/en/), which means it runs on both Linux and Windows and you don't need to compile anything. You do need to download and install Node.js first though.
 
-    node lexonomy.js
+Then download all the source code from this repository, put it in a directory on your computer and rename files as follows:
+
+- In the `website` directory, rename `siteconfig.json.template` to `siteconfig.json`.
+
+- In the `data` directory, rename `lexonomy.sqlite.template` to `lexonomy.sqlite`.
+
+Finally, in your terminal, navigate to the `website` directory and start Lexonomy with this:
+
+```
+node lexonomy.js
+```
 
 This starts an instance of Lexonomy at the address `http://localhost/`. You should be able to navigate to this address with your web browser and see Lexonomy's home page. You will not be able to log in or do anything  yet, we will get to that later.
 
 **Note 1:** When launched this way, Lexonomy runs on port 80. To allow this, on some Linuxes you should type `sudo node lexonomy.js` instead of `node lexonomy.js`.
 
-**Note 2:** Lexonomy uses [SQLite](http://sqlite.org/) for its back-end database. If you see weird errors when starting Lexonomy for the first time, this could be because the SQLite library included in Lexonomy is not compatible with your operating system. To fix that, delete the directory `node_modules/sqlite3/` and then re-install the SQLite library by typing this into your terminal: `npm install sqlite3`.
+**Note 2:** Lexonomy uses [SQLite](http://sqlite.org/) for its back-end database. If you see weird errors when starting Lexonomy for the first time, this could be because the SQLite library included in Lexonomy is not compatible with your operating system. To fix that, delete the directory `website/node_modules/sqlite3/` and then re-install the SQLite library by navigating into the `website` directory and typing this into your terminal: `npm install sqlite3`.
 
 # Configuring your installation
 
-Open the file `siteconfig.json`. This contains some configuration options for your Lexonomy installation. Let's look at those you will probably want to change at this stage.
+Open the file `website/siteconfig.json`. This contains some configuration options for your Lexonomy installation. Let's look at those you will probably want to change at this stage.
 
-    "baseUrl": "http://localhost/"
+## Base URL
 
-This is the URL at which your application is visible to web browsers. For Lexonomy's "home" installation this is `http://www.lexonomy.eu/`. If you are testing a local installation on your own desktop computer this is `http://localhost/`. If you are setting up your own installation on a web server somewhere this should be a URL such as `http://www.example.com/`.
+```js
+"baseUrl": "http://localhost/"
+```
 
-Make sure the path (ie. the final forward slash) is included. If your installation of Lexonomy is meant to be accessible from the Internet at a URL that contains a path, such as `http://www.example.com/mylexonomy/` then make sure to include the path `/lexonomy/` in the URL too.
+This is the URL at which your application is visible to web browsers. For Lexonomy's "home" installation this is `http://www.lexonomy.eu/`. If you are testing a local installation on your own desktop computer then this is `http://localhost/`. If you are setting up your own installation on a web server somewhere this should be any URL, such as `http://www.mylexonomy.com/`.
 
-    "rootPath": "/"
+Make sure the path (ie. the final forward slash) is included. If your installation of Lexonomy is meant to be accessible from the Internet at a URL that contains a path, such as `http://www.example.com/mylexonomy/`, then make sure to include the path `/lexonomy/` in the URL too.
+
+## Root path
+
+```js
+"rootPath": "/"
+```
 
 This is the path at which Lexonomy listens for incoming HTTP requests. Under normal circumstances this should be the same as the path at the end of your URL, for example `/` or `/mylexonomy/`. If, however, you have a proxy server which listens for HTTP requests at one URL and then forwards them to another, then the first URL should be in `baseUrl` and the second URL's path should be in `rootPath`.
 
-    "port": 80
+## Port
+
+```js
+"port": 80
+```
 
 This is the port number at which Lexonomy listens for incoming HTTP requests.
 
-    "verbose": false,
+## Data directory
 
-If you set this to `true` Lexonomy will report each HTTP request to standard output (= to the command line or terminal). Useful for debugging.
+```js
+"dataDir": "../data/"
+```
 
-    "admins": ["valselob@gmail.com"]
+This is the path to the `data` folder where Lexonomy will store all its data, including (importantly) all the dictionaries. Note that the directory does not have to be called `data`, it can be called anything you want.
 
-This is an array of one or more e-mail addresses. People listed here are administrators: they can access everything in Lexonomy (including other people's dictionaries) and they can create/change/delete user accounts.
+If the path given here is relative it is interpreted relatively to the web application's current directory (= the `website` directory). It can also be an absolute path, eg. `/home/joebloggs/lexonomydata/`.
 
-    "trackingCode": "..."
+## Logging
+
+```js
+"verbose": false
+```
+
+If you set this to `true` Lexonomy will report each HTTP request (except requests for static files) to standard output (= to the command line or terminal) – useful for debugging.
+
+You can customize Lexonomy's Logging behaviour further by assigning to `verbose` an object with the following properties:
+
+```js
+{
+  "filename": "../log.txt",
+  "multiline": true
+}
+```
+
+If the `filename` property is not an empty string, Lexonomy will output the log into a file instead of standard output. The path given here can be absolute or relative, and if it is relative, it is interpreted relatively to the web application's current directory (= the `website` directory).
+
+If the `multiline` property is `true` then each log entry will occupy several lines, with an empty line between entries. This is to make the log more easily readable. If it is `false` then each log entry will be a one-liner.
+
+## Admin account(s)
+
+```js
+"admins": ["root@localhost"]
+```  
+This is an array of one or more e-mail addresses. People listed here are administrators: they can access everything in Lexonomy (including other people's dictionaries) and they can create/change/delete user accounts. You probably want to change this to your own e-mail address, like `joebloggs@xample.com`.
+
+## Tracking code
+
+```js
+"trackingCode": ""
+```
 
 This is an HTML snippet which Lexonomy inserts into every public-facing web page. You can replace this with your own tracking code from Google Analytics, StatCounter and so on.
 
-Once you have updated `siteconfig.json`, you need to run an initialization script to create user accounts for the administrators listed under `admins`. To do this, go to your terminal and run this:
+## Welcome message
 
-    node init.js
+```js
+"welcome": "Welcome to your <a href='http://www.lexonomy.eu/'>Lexonomy</a> installation."
+```
+
+This is the welcome message displayed on the home page of your Lexonomy instalation (left of the log-in box).
+
+# Initializing your application
+
+Once you have updated `website/siteconfig.json` you need to run an initialization script to create user accounts for the administrators listed under `admins`. To do this, go to your terminal, go the `website` directory and run this:
+
+```
+node init.js
+```
 
 The script will tell you that it has created user accounts for the administrators and what their passwords are. You can use this information to log into your local installation of Lexonomy (and perhaps change the password then).
+
+# Running your installation
+
+Congratulations, your Lexonomy installation is now fully configured and ready to run in production. On this page, we have assumed you are running Lexonomy by typing `node lexonomy.js` into your terminal, which is fine for testing purposes on your own local machine, but not for production purposes. Running a Node.js application in production, as a public-facinng website, requires a bit more seting up. At the very least, you need a *process manager* to keep the application running for ever and restart it in case it crashes. Just search the web for something like "Node.js in production" and you will find plenty of instructions.
+
+Most of the instructions you will find are relevant to Linux but Lexonomy – like any Node.js ­– can run on Windows too. Windows servers usually come with their own web server called IIS (Internet Information Server) and this web server can (be made to) play well with Node.js applications: just search the web for "Node.js IIS".
