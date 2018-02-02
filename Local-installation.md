@@ -20,7 +20,19 @@ This starts an instance of Lexonomy at the address `http://localhost/`. You shou
 
 **Note 1:** When launched this way, Lexonomy runs on port 80. To allow it to run on this port, on some Linuxes you should type `sudo node lexonomy.js` instead of `node lexonomy.js`.
 
-**Note 2:** Lexonomy uses [SQLite](http://sqlite.org/) for its back-end database. If you see weird errors when starting Lexonomy, this could be because the SQLite library included in Lexonomy is not compatible with your operating system. To fix that, delete the directory `website/node_modules/sqlite3/` and then re-install the SQLite library by navigating into the `website` directory and typing this into your terminal: `npm install sqlite3`.
+**Note 2:** Lexonomy uses [SQLite](http://sqlite.org/) for its back-end database. If you see weird errors when starting Lexonomy, this could be because the SQLite module included in Lexonomy is not compatible with your operating system. To fix that, delete the directory `website/node_modules/sqlite3/` and then re-install the SQLite module by navigating into the `website` directory and typing this into your terminal: `npm install sqlite3`.
+
+**Note 3:** Lexonomy uses [libxslt](http://xmlsoft.org/libxslt/) for working with XSL stylesheets. If you see weird errors when starting Lexonomy, this could be because the libxslt module included in Lexonomy is not compatible with your operating system. To fix that, delete the directories `website/node_modules/lbxslt/` and `website/node_modules/libxmljs-mt/` and then re-install the libxslt module by navigating into the `website` directory and typing this into your terminal: `npm install libxslt`.
+
+## Short interlude: installing libxslt on Windows
+
+If you are installing the libxslt module on Windows, you may run into all sorts of complications. Here are some hints to get you through them.
+
+- **Error MSB8036: The Windows SDK version 8.1...**: you need to install Windows SDK 8.1. For more information see [here](https://social.msdn.microsoft.com/Forums/en-US/4d035e42-0618-476b-b309-ae2673f14de4/the-windows-sdk-version-81-was-not-found-in-vs-2015-update-3?forum=vssetup) and [here](https://developer.microsoft.com/en-us/windows/downloads/sdk-archive).
+
+- **Error TRK0005: Failed to locate: "CL.exe"**: you need to install Visual C++. For more information see [here](https://msdn.microsoft.com/en-IN/library/60k1461a.aspx).
+
+- **Unresolved external symbol vsaprintf...**: you need to install an older version of libxslt instead of the latest one: `npm install libxslt@0.6.5`. For more information see [here](https://github.com/albanm/node-libxslt/issues/64) and [here](https://60devs.com/npm-install-specific-version.html).
 
 # Configuring your installation
 
