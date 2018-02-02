@@ -2,7 +2,7 @@ This page explains what you must do to set up a local installation of Lexonomy o
 
 # Getting started
 
-Lexonomy is written in [Node.js](https://nodejs.org/en/), which means it runs on both Linux and Windows and you don't need to compile or build anything (you do need to download and install Node.js first though).
+Lexonomy is written in [Node.js](https://nodejs.org/en/), which means it runs on both Linux and Windows and you don't need to compile or build anything. You do need to download and install Node.js first though. Some Node.js modules in Lexonomy are dependent on a specific version of Node.js. The version of Node.js you need to install is **8.9.4**.
 
 Download all the source code from this repository, put it in a directory on your computer and rename files as follows:
 
