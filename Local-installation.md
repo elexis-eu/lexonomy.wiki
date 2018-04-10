@@ -2,7 +2,7 @@ This page explains what you must do to set up a local installation of Lexonomy o
 
 # Getting started
 
-Lexonomy is written in [Node.js](https://nodejs.org/en/), which means it runs on both Linux and Windows and you don't need to compile or build anything. You do need to download and install Node.js first though. Some Node.js modules in Lexonomy are dependent on a specific version of Node.js. The version of Node.js you need to install is **8.9.4**.
+Lexonomy is written in [Node.js](https://nodejs.org/en/), which means it runs on both Linux and Windows and you don't need to compile or build anything. You do need to download and install Node.js first though.
 
 Download all the source code from this repository, put it in a directory on your computer and rename files as follows:
 
@@ -10,7 +10,19 @@ Download all the source code from this repository, put it in a directory on your
 
 - In the `data` directory, rename `lexonomy.sqlite.template` to `lexonomy.sqlite`.
 
-Finally, in your terminal, navigate to the `website` directory and start Lexonomy with this:
+Then, in your terminal, go to the `website` directory:
+
+```
+cd website
+```
+
+And install all modules that Lexonomy depends on with this:
+
+```
+npm install
+```
+
+Finally, in your terminal and still in the `website` directory, start Lexonomy with this:
 
 ```
 node lexonomy.js
@@ -18,19 +30,15 @@ node lexonomy.js
 
 This starts an instance of Lexonomy at the address `http://localhost/`. You should be able to navigate to this address with your web browser and see Lexonomy's home page. You will not be able to log in or do anything  yet, we will get to that later.
 
-**Note 1:** When launched this way, Lexonomy runs on port 80. To allow it to run on this port, on some Linuxes you should type `sudo node lexonomy.js` instead of `node lexonomy.js`.
-
-**Note 2:** Lexonomy uses [SQLite](http://sqlite.org/) for its back-end database. If you see weird errors when starting Lexonomy, this could be because the SQLite module included in Lexonomy is not compatible with your operating system. To fix that, delete the directory `website/node_modules/sqlite3/` and then re-install the SQLite module by navigating into the `website` directory and typing this into your terminal: `npm install sqlite3`.
-
-**Note 3:** Lexonomy uses [libxslt](http://xmlsoft.org/libxslt/) for working with XSL stylesheets. If you see weird errors when starting Lexonomy, this could be because the libxslt module included in Lexonomy is not compatible with your operating system. To fix that, delete the directories `website/node_modules/lbxslt/` and `website/node_modules/libxmljs-mt/` and then re-install the libxslt module by navigating into the `website` directory and typing this into your terminal: `npm install libxslt`.
+**Note:** When launched this way, Lexonomy runs on port 80. To allow it to run on this port, on some Linuxes you should type `sudo node lexonomy.js` instead of `node lexonomy.js`.
 
 ## Short interlude: installing libxslt on Windows
 
-If you are installing the libxslt module on Windows, you may run into all sorts of complications. Here are some hints to get you through them.
+One of the modules that will be installed on your computer when you run `npm install` is a module called libxslt. If you are installing the libxslt module on Windows, you may run into all sorts of complications. Here are some hints to get you through them.
 
-- **Error MSB8036: The Windows SDK version 8.1...**: you need to install Windows SDK 8.1. For more information see [here](https://social.msdn.microsoft.com/Forums/en-US/4d035e42-0618-476b-b309-ae2673f14de4/the-windows-sdk-version-81-was-not-found-in-vs-2015-update-3?forum=vssetup) and [here](https://developer.microsoft.com/en-us/windows/downloads/sdk-archive).
+- **Error MSB8036: The Windows SDK version 8.1...**: you need to install Windows SDK 8.1 first. For more information see [here](https://social.msdn.microsoft.com/Forums/en-US/4d035e42-0618-476b-b309-ae2673f14de4/the-windows-sdk-version-81-was-not-found-in-vs-2015-update-3?forum=vssetup) and [here](https://developer.microsoft.com/en-us/windows/downloads/sdk-archive).
 
-- **Error TRK0005: Failed to locate: "CL.exe"**: you need to install Visual C++. For more information see [here](https://msdn.microsoft.com/en-IN/library/60k1461a.aspx).
+- **Error TRK0005: Failed to locate: "CL.exe"**: you need to install Visual C++ first. For more information see [here](https://msdn.microsoft.com/en-IN/library/60k1461a.aspx).
 
 - **Unresolved external symbol vsaprintf...**: you need to install an older version of libxslt instead of the latest one: `npm install libxslt@0.6.5`. For more information see [here](https://github.com/albanm/node-libxslt/issues/64) and [here](https://60devs.com/npm-install-specific-version.html).
 
@@ -44,15 +52,15 @@ Open the file `website/siteconfig.json`. This contains some configuration option
 "baseUrl": "http://localhost/"
 ```
 
-This is the URL at which your application is visible to web browsers.
+This is the URL at which your Lexonomy installation is visible to web browsers. For reasons we will not go into now, Lexonomy needs to know that this URL is.
 
-- For Lexonomy's “home” installation this is `http://www.lexonomy.eu/`.
+- For Lexonomy's “home” installation this is `https://www.lexonomy.eu/`.
 
 - If you are testing a local installation on your own desktop computer then this is `http://localhost/`.
 
 - If you are setting up your own installation on a web server somewhere then this should be any URL, such as `http://www.mylexonomy.com/`.
 
-Make sure the path (ie. the final forward slash) is included. If your installation of Lexonomy is meant to be accessible from the Internet at a URL that contains a path, such as `http://www.example.com/mylexonomy/`, then make sure to include the path `/lexonomy/` in the URL too.
+Make sure the path (ie. the final forward slash) is included. If your installation of Lexonomy is meant to be accessible from the Internet at a URL that contains a path, such as `http://www.example.com/mylexonomy/`, then make sure to include the path `/mylexonomy/` in the URL too.
 
 ## Root path
 
@@ -60,7 +68,7 @@ Make sure the path (ie. the final forward slash) is included. If your installati
 "rootPath": "/"
 ```
 
-This is the path at which Lexonomy listens for incoming HTTP requests. Under normal circumstances this should be the same as the path at the end of your URL, for example `/` or `/mylexonomy/`. If, however, you have a proxy server which listens for HTTP requests at one URL and then forwards them to another, then the first URL should be the `baseUrl` and the second URL's path should be the `rootPath`.
+This is the path at which Lexonomy listens for incoming HTTP requests on the server. Under normal circumstances this should be the same as the path at the end of your URL, for example `/` or `/mylexonomy/`. If, however, you have a proxy server which listens for HTTP requests at one URL and then forwards them to another, then the first URL should be the `baseUrl` and the second URL's path should be the `rootPath`.
 
 ## Port
 
@@ -78,7 +86,7 @@ This is the port number at which Lexonomy listens for incoming HTTP requests.
 
 This is the path to the `data` folder where Lexonomy will store all its data, including (importantly) all the dictionaries. Note that the directory name does not have to be `data`, it can be anything you want.
 
-If the path given here is relative it is interpreted relatively to the web application's current directory (= the `website` directory). It can also be an absolute path, eg. `/home/joebloggs/lexonomydata/`.
+If the path given here is relative, it is interpreted relatively to the web application's current directory (= the `website` directory). It can also be an absolute path, eg. `/home/joebloggs/lexonomydata/`.
 
 ## Logging
 
@@ -107,7 +115,7 @@ If the `multiline` property is `true` then each log entry will occupy several li
 "trackingCode": ""
 ```
 
-This is an HTML snippet which Lexonomy inserts into every public-facing web page. You can replace it with your own tracking code from Google Analytics, StatCounter and so on.
+This is an HTML snippet which Lexonomy inserts into every public-facing web page. You can replace it with your own tracking code from Google Analytics, StatCounter or whatever other web analytics service you use, or leave it blank.
 
 ## Welcome message
 
@@ -137,6 +145,6 @@ The script will tell you that it has created user accounts for the administrator
 
 # Running your installation
 
-Congratulations, your Lexonomy installation is now fully configured and ready to face the world. On this page, we have assumed you are running Lexonomy by typing `node lexonomy.js` into your terminal, which is fine for testing purposes on your own local machine, but not for production purposes. Running a Node.js application in production, as a public-facing website, requires a bit more setting up. At the very least, you need a **process manager** to keep the application running for ever and restart it in case it crashes. Just search the web for something like "Node.js in production" and you will find plenty of instructions.
+Congratulations, your Lexonomy installation is now fully configured and ready to face the world. On this page, we have assumed you are running Lexonomy by typing `node lexonomy.js` into your terminal, which is fine for testing on your own local machine, but not for production. Running a Node.js application in production, as a public-facing website, requires a bit more setting up. At the very least, you need a **process manager** to keep the application running for ever and restart it in case it crashes. Just search the web for something like "Node.js in production" and you will find plenty of instructions.
 
 Most of the instructions you will find are relevant to Linux. But Lexonomy – like any Node.js application ­– can run on Windows too. Windows servers usually come with their own web server called IIS (Internet Information Server) and this web server can (be made to) play well with Node.js applications: just search the web for "Node.js IIS".
