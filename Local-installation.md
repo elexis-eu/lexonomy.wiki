@@ -138,7 +138,7 @@ This is an array of one or more e-mail addresses. People listed here are adminis
 Once you have updated `website/siteconfig.json` you need to run an initialization script to create user accounts for the administrators listed under `admins`. To do this, go to your terminal, go the `website` directory and run this:
 
 ```
-node init.js
+node adminscripts/init.js
 ```
 
 The script will tell you that it has created user accounts for the administrators and what their passwords are. You can use this information to log into your local installation of Lexonomy (and perhaps change the password then).
