@@ -4,6 +4,11 @@ For some API calls, API key is needed. You can get your API key in [User profile
 
 _For local installations, change server name in URL._ 
 
+* [Push data](#push-data)
+* [Linking](#linking)
+* [OntoLex](#ontolex)
+
+
 # Push data
 Use this API to create dictionary and import entries.
 Examples and test at https://www.lexonomy.eu/push.api
