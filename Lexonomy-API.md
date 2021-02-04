@@ -39,6 +39,28 @@ example
 }
 ```
 
+* response: JSON encoded, in case of failure `{"success": false}`, in case of successful dictionary creation `{"success": true, "dictID": "ID of new dictionary"`. You will need dictID for entry import.
+
+## Create new dictionary, with TEI-Lex0 template
+* method: POST
+* request URI: https://www.lexonomy.eu/push.api
+* request data: JSON encoded
+
+```json
+{
+  "email": "your Lexonomy user email",
+  "apikey": "your Lexonomy API key",
+  "command": "makeDict",
+  "format": "teilex0",
+  "dictTitle": "dictionary title",
+  "dictBlurb": "dictionary information",
+  "poses": "array of PoS values",
+  "labels": "array of entry labels"
+}
+```
+* response: JSON encoded, in case of failure `{"success": false}`, in case of successful dictionary creation `{"success": true, "dictID": "ID of new dictionary"`. You will need dictID for entry import.
+
+
 # Linking
 
 # OntoLex
