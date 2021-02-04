@@ -60,6 +60,27 @@ example
 ```
 * response: JSON encoded, in case of failure `{"success": false}`, in case of successful dictionary creation `{"success": true, "dictID": "ID of new dictionary"`. You will need dictID for entry import.
 
+## List dictionaries
+
+* method: POST
+* request URI: https://www.lexonomy.eu/push.api
+* request data: JSON encoded
+```json
+{
+  "email": "your Lexonomy user email",
+  "apikey": "your Lexonomy API key",
+  "command": "listDicts",
+}
+```
+* response: JSON encoded, list of dictionaries accessible for given user
+```json
+{
+  "success": true,
+  "entries": [
+    {"id": "dictionary ID", "title": "dictionary title"}
+  ]
+}
+```
 
 # Linking
 
