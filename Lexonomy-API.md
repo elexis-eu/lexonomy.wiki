@@ -142,6 +142,17 @@ example
 
 API used to create links between dictionary elements. In user interface, linkable elements in dictionary have to be configured first. In each dictionary you want to link, go to _Configure-Expert settings-Manual linking_ and set up elements to link and their unique identifiers. After that, you are able to create and view links in entry editor and browser. However, you can use API directly without dictionary config.
 
+## Add link
+* method: GET
+* request URI: https://www.lexonomy.eu/dictID/links/add?source_id=source_element_id&target_dict=target_dictionary&target_id=target_element_id
+* parameters: 
+  * dictID: source dictionary ID, user needs edit permission on source dictionary
+  * source_id: unique ID of source element to link
+  * target_dict: target dictionary ID
+  * target_id: unique ID of target element to link
+* response: in case of error `{"success": false, "error": "error message"}`. For successful link creation `{"success": true, "links": {"link_id": "new unique link ID", "source_dict": "source dictionary ID", "source_el": "source element", "source_id": "source element ID", "target_dict": "target dictionary ID", "target_el": "target element", "target_id": "target element ID"}}`
+
+
 # OntoLex
 
 Download dictionary data in OntoLex N-Triple format. For the moment, headword is used as set in the dictionary config, sense definitions are detected using most common entry elements.
