@@ -152,6 +152,34 @@ API used to create links between dictionary elements. In user interface, linkabl
   * target_id: unique ID of target element to link
 * response: in case of error `{"success": false, "error": "error message"}`. For successful link creation `{"success": true, "links": {"link_id": "new unique link ID", "source_dict": "source dictionary ID", "source_el": "source element", "source_id": "source element ID", "target_dict": "target dictionary ID", "target_el": "target element", "target_id": "target element ID"}}`
 
+## Delete link
+* method: GET
+* request URI: https://www.lexonomy.eu/dictID/links/delete/linkID
+* parameters:
+  * dictID: source dictionary ID, user needs edit permission on source dictionary
+  * linkID: unique link ID
+
+## Get links going from dictionary
+* method: GET
+* request URI: https://www.lexonomy.eu/dictID/links/from
+* parameters:
+  * dictID: source dictionary ID, user needs any permission on source dictionary
+  * source_id: (optional) source element ID to filter results
+  * target_dict: (optional) target dictionary ID to filter results
+  * target_id: (optional) target element ID to filter results
+
+* response: JSON encoded array of links with dictID as source dictionary: `{"links": [{"link_id": "new unique link ID", "source_dict": "source dictionary ID", "source_el": "source element", "source_id": "source element ID", "target_dict": "target dictionary ID", "target_el": "target element", "target_id": "target element ID"}]}`
+
+## Get links going to dictionary
+* method: GET
+* request URI: https://www.lexonomy.eu/dictID/links/from
+* parameters:
+  * dictID: target dictionary ID, user needs any permission on target dictionary
+  * source_id: (optional) source element ID to filter results
+  * source_dict: (optional) source dictionary ID to filter results
+  * target_id: (optional) target element ID to filter results
+* response: JSON encoded array of links with dictID as target dictionary `{"links": [{"link_id": "new unique link ID", "source_dict": "source dictionary ID", "source_el": "source element", "source_id": "source element ID", "target_dict": "target dictionary ID", "target_el": "target element", "target_id": "target element ID"}]}`
+
 
 # OntoLex
 
