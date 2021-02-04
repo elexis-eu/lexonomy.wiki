@@ -8,7 +8,7 @@ _For local installations, change server name in URL._
 Use this API to create dictionary and import entries.
 Examples and test at https://www.lexonomy.eu/push.api
 
-## Create new dictionary
+## Create new dictionary, with Lexonomy "One-Click Dictionary" template
 * method: POST
 * request URI: https://www.lexonomy.eu/push.api
 * request data: JSON encoded
