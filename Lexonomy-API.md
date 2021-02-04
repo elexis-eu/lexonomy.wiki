@@ -39,7 +39,7 @@ example
 }
 ```
 
-* response: JSON encoded, in case of failure `{"success": false}`, in case of successful dictionary creation `{"success": true, "dictID": "ID of new dictionary"`. You will need dictID for entry import.
+* response: JSON encoded, in case of failure `{"success": false}`, in case of successful dictionary creation `{"success": true, "dictID": "ID of new dictionary"}`. You will need dictID for entry import.
 
 ## Create new dictionary, with TEI-Lex0 template
 * method: POST
@@ -58,7 +58,7 @@ example
   "labels": "array of entry labels"
 }
 ```
-* response: JSON encoded, in case of failure `{"success": false}`, in case of successful dictionary creation `{"success": true, "dictID": "ID of new dictionary"`. You will need dictID for entry import.
+* response: JSON encoded, in case of failure `{"success": false}`, in case of successful dictionary creation `{"success": true, "dictID": "ID of new dictionary"}`. You will need dictID for entry import.
 
 ## List dictionaries
 
@@ -81,6 +81,62 @@ example
   ]
 }
 ```
+
+## Import entries into dictionary, general entry format
+
+* method: POST
+* request URI: https://www.lexonomy.eu/push.api
+* request data: JSON encoded
+```json
+{
+  "email": "your Lexonomy user email",
+  "apikey": "your Lexonomy API key",
+  "command": "createEntries",
+  "dictID": "dictionary ID",
+  "entryXmls": "array of XML strings"
+}
+```
+
+example
+```json
+{
+  "email": "user@email.com",
+  "apikey": "4HNA6VI6C9MROAENNYJQJPLL53HCAJMA",
+  "command": "createEntries",
+  "dictID": "4eve25a",
+  "entryXmls": ["<entry><headword>Brno</headword></entry>", "<entry><headword>Prague</headword></entry>"]
+}
+```
+* response: JSON encoded, in case of failure `{"success": false}`, in case of successful entry import `{"success": true}`.
+
+## Import entries into dictionary, TEI-Lex0 entry format
+* method: POST
+* request URI: https://www.lexonomy.eu/push.api
+* request data: JSON encoded
+```json
+{
+  "email": "your Lexonomy user email",
+  "apikey": "your Lexonomy API key",
+  "command": "createEntries",
+  "format": "teilex0",
+  "dictID": "dictionary ID",
+  "entryXmls": "array of XML strings"
+}
+```
+
+example
+```json
+{
+  "email": "user@email.com",
+  "apikey": "4HNA6VI6C9MROAENNYJQJPLL53HCAJMA",
+  "command": "createEntries",
+  "format": "teilex0",
+  "dictID": "4eve25a",
+  "entryXmls": ["<entry><form type='lemma'><orth>Earth</orth></form></entry>", "<entry><form type='lemma'><orth>Mars</orth></form></entry>"]
+}
+```
+* response: JSON encoded, in case of failure `{"success": false}`, in case of successful entry import `{"success": true}`.
+
 
 # Linking
 
