@@ -28,3 +28,20 @@ Users.harvest=function(div){
 Harvest function is responsible for data collection. It must collect all relevant data from the form and return then as an object. In the next step, the data are converted to JSON format and stored in the database.
 
 You may create more functions as needed, but render and harvest must be included always.
+
+# Extend the editor
+
+These widgets are loaded in the entry editor and may extend the editing features, add new kinds of data, allow searching in external sources, etc. For example, links to search in the Sketch Engine corpora are created with widget `ske.js` + `ske.css` (for formatting).
+JavaScript (and any other supporting files) must be linked in `views/entryeditor.tpl`. Also, the "starting point" must be accessed in `entryeditor.tpl`, for example:
+
+```html
+<script type="text/javascript" src="../../../widgets/ske.js"></script>
+<link type="text/css" rel="stylesheet" href="../../../widgets/ske.css" />
+```
+
+```javascript
+Ske.extendDocspec(docSpec, xema);
+```
+
+
+
