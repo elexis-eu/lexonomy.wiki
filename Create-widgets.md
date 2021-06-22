@@ -43,5 +43,25 @@ JavaScript (and any other supporting files) must be linked in `views/entryeditor
 Ske.extendDocspec(docSpec, xema);
 ```
 
+The extendDocspec function is given two parameters: `docSpec` (structure specification for the Xonomy editor) and `xema` (entry structure with elements, attributes, and their properties).
 
+Other useful variables that are available in the widget:
+* `xemplate` - entry formatting rules
+* `kex, xampl, thes, collx, defo` - 
+* `subbing` - setting of subentries
+* `titling` - setting of headword and sorting
+* `flagging` - setting for flags in entry
+* `linking` - manual links setting
 
+You have access to full HTML page of the entry editor and it's possible to e.g. add new `div` to display information.
+
+Also, you have access to Xonomy functions to manipulate entry editor form, or get XML representation of data:
+```javascript
+Xonomy.harvest() // full XML of entry
+Xonomy.harvestElement(elementName) // XML of one element
+```
+
+```javascript
+titling.headword // name of element that contains entry headword
+xema.elements[elementName] // structure and properties of element
+```
