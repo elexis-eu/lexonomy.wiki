@@ -65,3 +65,25 @@ Xonomy.harvestElement(elementName) // XML of one element
 titling.headword // name of element that contains entry headword
 xema.elements[elementName] // structure and properties of element
 ```
+
+If you need to display box/container for your own data, you can use Xonomy function makeBubble.
+```javascript
+document.body.appendChild(Xonomy.makeBubble(html)); // html is HTML code to display in the bubble
+```
+
+# Extend public preview
+
+Create the widget the same way as for the editor. You may of course use the same Javascript file both for editor and preview.
+JavaScript (and any other supporting files) must be linked in `views/dict-editor.tpl`.
+At the moment, html code of entry preview need to be extended with the call to the right function. This is done in lexonomy.py, in `publicentry` function. This behaviour will be changed in the future to work only with calls from preview template.
+
+In lexonomy.py:
+```python
+html += "<script type='text/javascript'>Gmedia.addVoicePublic('" + re.sub(r"\<[^\<\>]+\>", "", _title) + "');</script>"
+```
+
+In widget Javascript file, e.g. gmedia.js:
+```javascript
+Gmedia.addVoicePublic=function(headword) {
+$('#viewer div:first span:first').after(HTML Code);
+```
